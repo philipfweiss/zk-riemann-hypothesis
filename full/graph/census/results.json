@@ -1,0 +1,48 @@
+{
+  "distinct_undirected_edges": 1556105901689270,
+  "duplicate_edge_records": 0,
+  "repeated_row_local_unit_edges": 0,
+  "unit_records_on_shared_field_wire_bits": 22853904,
+  "distinct_unit_edges_on_shared_field_wire_bits": 22853904,
+  "distinct_vertices": 783912399652065,
+  "emitted_edge_records": 1556105901689270,
+  "production_r1cs_rows": 15972262,
+  "production_field_wires": 15747144,
+  "row_shapes": 3245,
+  "blocks": {
+    "palette": {
+      "vertices": 3,
+      "edge_records": 3
+    },
+    "wires": {
+      "vertices": 192477341112,
+      "edge_records": 378561343030
+    },
+    "rows": {
+      "local_vertices": 783719922310950,
+      "edge_records": 1555727340346237
+    }
+  },
+  "sample_rows": {
+    "0": {
+      "row_multiplicity": 86322,
+      "local_vertices": 663348,
+      "edge_records": 1316799
+    },
+    "1": {
+      "row_multiplicity": 6757105,
+      "local_vertices": 33420750,
+      "edge_records": 66339230
+    },
+    "3346319": {
+      "row_multiplicity": 2187,
+      "local_vertices": 122621,
+      "edge_records": 244022
+    },
+    "15972261": {
+      "row_multiplicity": 1,
+      "local_vertices": 4906070,
+      "edge_records": 9735149
+    }
+  }
+}
