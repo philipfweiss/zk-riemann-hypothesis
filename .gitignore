@@ -1,0 +1,5 @@
+/cache/
+/fresh.gmw
+__pycache__/
+*.pyc
+*.olean
