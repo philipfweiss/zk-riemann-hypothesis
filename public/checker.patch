@@ -1,0 +1,40 @@
+--- a/crates/con-ron/src/driver.rs
++++ b/crates/con-ron/src/driver.rs
+@@ -1082,7 +1082,8 @@
+     path: &str,
+     chunk: usize,
+ ) -> std::io::Result<(Result<ParseResultD, (CheckError, u64)>, u64)> {
+-    if !std::fs::metadata(path)?.is_file() {
++    let file_type = std::fs::metadata(path)?.file_type();
++    if !file_type.is_file() && !std::os::unix::fs::FileTypeExt::is_fifo(&file_type) {
+         return Err(std::io::Error::other("not a regular file"));
+     }
+     let mut f = std::fs::File::open(path)?;
+--- a/crates/con-ron/src/compare.rs
++++ b/crates/con-ron/src/compare.rs
+@@ -365,6 +365,25 @@
+         Ok(p) => p,
+         Err(e) => return step_failed(&e, o.mode_tag),
+     };
++    // The public interface authorizes only the three ordinary Lean axioms.
++    // Inspect the fully prepared environment, including any prelude additions.
++    let allowed = match (
++        con_ron_core::arena::std_axioms::propext_name(&mut st),
++        con_ron_core::arena::std_axioms::choice_name(&mut st),
++        con_ron_core::arena::pins::pin_quot_sound(&st),
++    ) {
++        (Ok(p), Ok(c), Ok(q)) => [p, c, q],
++        _ => { eprintln!("con-ron: cannot initialize axiom policy"); return 1; }
++    };
++    for record in &prep_s.decls {
++        if let IDeclaration::AxiomDecl(cv) = record {
++            if !allowed.iter().any(|n| n.eq2(&cv.name)) {
++                eprintln!("con-ron: unexpected axiom in public solution");
++                return 1;
++            }
++        }
++    }
++    eprintln!("con-ron: prepared public solution passed three-axiom policy");
+     hoisted_note(pers, &st, &prep_s.hoisted);
+     let ipins = match pins_walk(o, pers, &mut st) {
+         Ok(p) => p,

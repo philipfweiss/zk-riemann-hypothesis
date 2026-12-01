@@ -1,0 +1,17 @@
+{
+  "version": "classical-rh-public-case-interface-v1",
+  "lean_proof_commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "con_ron_commit": "3f22699b8fd370f97fa9a784f7df7c5decf8e100",
+  "permitted_solution_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "challenge": {"bytes":354830820,"sha256":"22f286e9ed05586db95c435b2b67ba7222a1a38bf31d101a42a06129ccb9b632"},
+  "solution": {"bytes":4485822914,"sha256":"b34eebb89ee93bf51bd1a22e3dab225db08b194416637f32ee7e715c19cfd8f1"},
+  "target": "RiemannHypothesis",
+  "imports": [
+    {"wrapper":"SplitProofAtOne","type":"SplitAtOne"},
+    {"wrapper":"SplitProofAwayFromOne","type":"SplitAwayFromOne"},
+    {"wrapper":"SplitCases","type":"SplitAtOne → SplitAwayFromOne → DirichletLNonvanishingRightOfHalf"},
+    {"wrapper":"SplitCasesSwap","type":"SplitAwayFromOne → SplitAtOne → DirichletLNonvanishingRightOfHalf"},
+    {"wrapper":"SplitZeta","type":"DirichletLNonvanishingRightOfHalf → RiemannHypothesis"}
+  ]
+}
